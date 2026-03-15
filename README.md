@@ -28,7 +28,7 @@ Local Hindi/English/Hinglish TTS engine with voice cloning, emotions, and human-
 
 ```bash
 # Clone the repo
-git clone https://github.com/YOUR_USERNAME/Hindi-voice-Engine--GD.git
+git clone https://github.com/srmgrv/Hindi-voice-Engine--GD.git
 cd Hindi-voice-Engine--GD
 
 # Install base
