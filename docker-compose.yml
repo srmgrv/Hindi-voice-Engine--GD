@@ -1,0 +1,11 @@
+version: "3.8"
+services:
+  voiceforge:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./voices:/app/voices
+      - ./outputs:/app/outputs
+    environment:
+      - VOICEFORGE_DEVICE=cuda

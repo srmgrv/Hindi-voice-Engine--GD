@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "voiceforge"
+version = "0.1.0"
+description = "Local Hindi/English/Hinglish Voice Engine with natural human speech"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+
+dependencies = [
+    "fastapi>=0.110.0",
+    "uvicorn[standard]>=0.27.0",
+    "websockets>=12.0",
+    "python-multipart>=0.0.9",
+    "pydantic>=2.0",
+    "numpy>=1.24.0",
+    "soundfile>=0.12.0",
+]
+
+[project.optional-dependencies]
+chatterbox = ["chatterbox-tts>=0.1.0", "torch>=2.1.0", "torchaudio>=2.1.0"]
+xtts = ["TTS>=0.22.0", "torch>=2.1.0", "torchaudio>=2.1.0"]
+mlx = ["mlx-audio>=0.1.0", "mlx>=0.12.0"]
+indicf5 = ["f5-tts>=1.0.0", "torch>=2.1.0"]
+apple = ["chatterbox-tts>=0.1.0", "mlx-audio>=0.1.0", "mlx>=0.12.0", "torch>=2.1.0", "torchaudio>=2.1.0"]
+all = ["chatterbox-tts>=0.1.0", "TTS>=0.22.0", "mlx-audio>=0.1.0", "f5-tts>=1.0.0", "torch>=2.1.0", "torchaudio>=2.1.0"]
+dev = ["pytest>=7.0", "pytest-asyncio>=0.21.0", "httpx>=0.24.0"]
+
+[project.scripts]
+voiceforge = "voiceforge.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["voiceforge*"]

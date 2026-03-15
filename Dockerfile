@@ -1,0 +1,8 @@
+FROM pytorch/pytorch:2.2.0-cuda12.1-cudnn8-runtime
+WORKDIR /app
+RUN apt-get update && apt-get install -y ffmpeg libsndfile1 && rm -rf /var/lib/apt/lists/*
+COPY pyproject.toml .
+RUN pip install --no-cache-dir -e ".[all]"
+COPY . .
+EXPOSE 8000
+CMD ["uvicorn", "voiceforge.api.server:app", "--host", "0.0.0.0", "--port", "8000"]
